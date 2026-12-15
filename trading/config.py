@@ -27,6 +27,8 @@ class Secrets(BaseSettings):
     alpaca_base_url: str = PAPER_URL
     fred_api_key: str = ""
     sec_contact_email: str = ""
+    telegram_bot_token: str = ""
+    telegram_chat_id: str = ""
 
     @field_validator("alpaca_base_url")
     @classmethod

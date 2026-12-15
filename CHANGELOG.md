@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.0 — 2026-12-15 — Index trend bot on Alpaca paper
+
+### Added
+- Paper trading bot for Strategy T (`trading/bot/`, `scripts/bot.py`, guide in `docs/BOT.md`).
+  - Runs as a weekday 5:30 pm Windows scheduled task and trades at month-end.
+  - Sends Telegram messages and obeys pause/resume/status.
+  - Alerts at an 8% drop and pauses at 12%.
+  - Uses unique order ids, so a re-run cannot double-trade.
+  - Catches up a missed month-end and refuses stale prices.
+- Risk-rule exceptions for the bot, approved by the user (docs/RISK_MANAGEMENT.md).
+- One-time holdout result (`docs/results/trend_holdout.md`): +7.1% a year with a worst drop of 9.0%, against SPY's +16.8% and 18.8%.
+- 14 bot tests (80 total).
+
 ## 0.6.0 — 2026-12-15 — Momentum v0.2 and index trend-following tested
 
 ### Added

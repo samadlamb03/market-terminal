@@ -15,6 +15,7 @@ No strategy in this repository has been shown to be profitable. Results, includi
 | 2. Market data | Done: 15,188 symbols since 2016 incl. delisted; own adjusted prices reconciled against Alpaca |
 | 3. Strategies | Strategy C (swing momentum) signals working; A and B later |
 | 4. Backtesting | Engine built and checked against SPY. Strategy C v0.1: **no edge** ([results](docs/results/strategy_c_v0.1.md)). Momentum v0.2 and index trend-following: neither beats SPY ([comparison](docs/results/free_strategy_comparison.md)) |
+| Paper bot | Index trend bot running on Alpaca paper, monthly, with phone alerts ([guide](docs/BOT.md), [final exam](docs/results/trend_holdout.md)) |
 | 5-9 | Not started |
 
 Details: [docs/ROADMAP.md](docs/ROADMAP.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md).

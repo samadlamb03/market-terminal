@@ -18,6 +18,17 @@ The risk engine is a separate module. Strategies propose; the risk engine approv
 
 These limit planned risk. Gaps can cause larger losses than planned.
 
+## Exceptions for the index trend bot (Strategy T, approved by the user 2026-12-15)
+
+The limits above were written for single stocks. For the paper bot that trades only broad index funds and T-bills, two rules change:
+
+| Limit | Single stocks | Index trend bot |
+|---|---|---|
+| Single position | 10% of equity | 20% per index fund (SPY, EFA, IEF, VNQ, DBC); the T-bill fund (BIL) up to 100% |
+| Drawdown | 8% shutdown | **8%: phone alert. 12%: automatic pause** (no orders until you send `resume`) |
+
+Why: each fund holds hundreds of companies or bonds, so 20% in one is less concentrated than 10% in one stock. The tested strategy fell 9% in 2023, so an 8% shutdown would have stopped it during a normal dip. The daily/weekly loss stops do not apply to a strategy that trades once a month. No leverage, shorts or options, as before.
+
 ## Position sizing
 
 ```

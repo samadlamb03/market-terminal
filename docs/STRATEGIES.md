@@ -36,6 +36,7 @@ All numbers are starting hypotheses to test, not tuned values. All strategies ar
 - **Rules:** equal weight across SPY, EFA, IEF, VNQ and DBC (or SPY alone). At each month-end, each fund is held only if it closed above its 200-day average; otherwise its slice goes to BIL (T-bills).
 - **Implementation:** `trading/strategies/trend_following.py`.
 - **Result (2026-12-15): lower return than SPY, much smaller drawdowns.** See `docs/results/free_strategy_comparison.md`.
+- **Holdout 2024+ (run once): +7.1% a year, worst drop 9.0%** (SPY +16.8%, 18.8%). See `docs/results/trend_holdout.md`. GTAA5 is now paper-traded by the bot (docs/BOT.md).
 
 ## A. Momentum breakout (5-minute and 15-minute)
 

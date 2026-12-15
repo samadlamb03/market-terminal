@@ -32,6 +32,8 @@ Updated 2026-12-15. **Phase 2 (market data) complete. Phase 3: Strategy C signal
 
 Momentum v0.2 and index trend-following were also tested (docs/results/free_strategy_comparison.md). **Nothing beats buying and holding SPY.** Trend-following on 5 index funds cut the worst drop from 34% to 8% but returned 6.9% a year against 18.3%. 11 versions have been tried in total; the 2024+ holdout is still untouched.
 
-## Decision needed
+## Paper bot running (2026-12-15)
 
-What the bot should be: a low-drawdown trend-following portfolio (needs an exception to the 10% position limit and a rethink of the 8% shutdown), a simple scheduled index-fund buyer with alerts, or more research.
+The user chose the low-drawdown trend portfolio and approved the rule exceptions. The holdout was used once for it: +7.1% a year, worst drop 9.0% (SPY: +16.8%, 18.8%). The bot runs on Alpaca paper as a weekday scheduled task; its first monthly review is after the close on 2026-12-31. See docs/BOT.md.
+
+**Next:** the user sets up Telegram (docs/BOT.md), then paper-trades for 3-6 months against SPY.
