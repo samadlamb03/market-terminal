@@ -1,0 +1,81 @@
+# Changelog
+
+## 0.6.0 — 2026-12-15 — Momentum v0.2 and index trend-following tested
+
+### Added
+- Strategy interface (`trading/strategies/base.py`): the engine now runs any strategy, with risk-based or weight-based sizing and `position_limit_exempt` for index funds.
+- Strategy M v0.2 (monthly 12-1 momentum) and Strategy T (index trend-following, GTAA5 and SPY-only).
+- Indicator `ret_12m_skip1m`; index funds EFA, IEF, VNQ and DBC in the backtest history.
+- `research/experiments/compare_strategies.py`; results in `docs/results/free_strategy_comparison.md`.
+- 8 tests (66 total).
+
+### Result
+- Nothing beats buying and holding SPY. Trend-following cut the worst drop from 34% to 8% (GTAA5) but returned 6.9% a year against 18.3%. Momentum v0.2 is high-variance with no reliable edge. The holdout is untouched.
+
+## 0.5.0 — 2026-12-15 — Backtesting engine; Strategy C v0.1 fails
+
+### Added
+- Daily universe and indicator history for backtests (`trading/backtest/panel.py`, `scripts/build_panel.py`), self-checked against the scanner.
+- Event-driven backtest engine with next-open fills, the risk rules, loss stops, the drawdown shutdown and delisting handling.
+- Cost model calibrated on real Alpaca quotes (`configs/costs.yaml`).
+- Metrics: bootstrap ranges, Deflated Sharpe, SPY/QQQ/cash benchmarks.
+- Strategy C study: 5 versions, cost stress, walk-forward, validation. Written up in `docs/results/strategy_c_v0.1.md`.
+- Strategy variant switches in `Params`; shared `candidates()` ranking used by both signals and backtest.
+- 8 engine tests (58 total).
+
+### Result
+- Strategy C v0.1 has no edge: -0.6% a year in 2017-2021 (SPY +18.3%), -3.0% a year in 2022-2023. The holdout is untouched.
+
+## 0.4.0 — 2026-12-15 — Strategy C signals
+
+### Added
+- Feature library (`trading/features/indicators.py`): returns, moving averages, volatility, ATR, RSI, relative volume, highest close. Every value is checked to be unchanged when later bars are deleted.
+- Standard `Signal` record and Strategy C, swing momentum (`trading/strategies/`), with plain-English explanations built from the recorded values, and exit rules.
+- `scripts/signals.py --date`; calendar `next_session` / `add_sessions`.
+- Universe rules 7 (one ticker per company) and 8 (no leveraged or inverse funds).
+- 28 tests (50 total).
+
+### Found on real data
+- Treasury-bill funds topped the momentum ranking: added a 0.75% minimum daily volatility.
+- Leveraged ETFs (NVDL, AAPU) were eligible: excluded.
+- PRMW and PRMB counted twice in 2024: deduplicated.
+
+## 0.3.0 — 2026-12-14 — Phase 2 complete
+
+### Added
+- Delisted symbols downloaded (1,954).
+- Ticker-rename history (`fetch_renames`, `symbol_segments`, `events_for`) and per-symbol choice between rename and merger interpretations.
+- Universe rule 6: symbols whose adjusted prices fail reconciliation are excluded (`exclude_disputed_adjustments`).
+- 2 tests (22 total).
+
+### Fixed
+- **Corporate actions silently truncated at 1,000 rows** by the library default; now unlimited, with a warning on round counts.
+- Unit splits (SPAC units) no longer treated as price splits.
+- Adjustment build saves lineage in batches instead of rewriting a 7 MB file per symbol (about 10x faster).
+
+## 0.2.0 — 2026-12-09
+
+### Added
+- Full daily backfill since 2016 (13,234 active symbols) and delisted-symbol download (`--include-inactive`).
+- Corporate actions download and our own adjusted price series (`trading/data/adjust.py`, `scripts/build_adjusted.py`) with an event log and `suspect` flags.
+- Research scripts: `adjustment_audit.py`; findings on close accuracy and delisted coverage in DATA_SOURCES.md.
+- 6 adjustment tests (18 total).
+
+### Fixed
+- Paper URL check accepts Alpaca's `/v2` form of the paper endpoint (live still refused).
+- Downloads no longer retry requests that can never succeed (e.g. invalid symbol).
+- Survivorship check skips CUSIP-style IDs and non-major exchanges.
+- **Crash safety:** an interrupted download left 8 half-written data files and a damaged manifest. Saves are now atomic (temporary file, then rename); unreadable files are quarantined as `.corrupt` and re-downloaded; a damaged manifest is rebuilt from the data files. 2 tests added (20 total).
+
+## 0.1.0 — 2026-12-08
+
+### Added
+- Phase 1 documents: architecture, data-source comparison, research plan, strategy, backtesting and risk specifications, roadmap.
+- Phase 2 data layer: settings with paper-only guard, NYSE calendar, daily-bar validation, Parquet storage with lineage, Alpaca daily-bar client (SIP history), incremental ingestion with restatement detection, point-in-time universe filter.
+- Scripts: `check_connection`, `backfill`, `universe`, `survivorship_check`.
+- Experiment: daily spread estimators versus known simulated spreads.
+- 11 unit tests.
+
+### Changed
+- Replaced the original five-ticker research-terminal brief with the master platform specification.
+- Dropped the historical 0.15% spread filter after the estimator experiment; spread is checked on live quotes instead.

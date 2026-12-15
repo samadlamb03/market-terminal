@@ -1,0 +1,13 @@
+# Universe eligibility rules (initial research values, not proven optimal).
+# Prices and dollar volume use RAW (unadjusted) prices: what actually traded that day.
+
+min_price: 5.0                 # dollars, last close
+min_avg_dollar_volume: 20000000  # median daily dollar volume over the window
+dollar_volume_window: 20       # sessions
+max_quoted_spread: 0.0015      # 0.15%, checked on REAL quotes at scan time. Daily bars
+                               # can't estimate spreads this precisely (research/experiments/spread_estimator_check.py).
+min_history_sessions: 252      # about one year of bars
+# A symbol also needs a bar on the decision day itself, so stale or halted symbols drop out.
+exclude_disputed_adjustments: true   # drop symbols whose adjusted prices disagree with Alpaca's on 2+ days
+                                     # (list: storage/disputed_adjustments.parquet, built by scripts/build_adjusted.py)
+exchanges: [NYSE, NASDAQ, AMEX, ARCA, BATS]   # Alpaca exchange codes; AMEX = NYSE American, ARCA/BATS mostly ETFs. OTC excluded.

@@ -1,0 +1,37 @@
+# Project status
+
+Updated 2026-12-15. **Phase 2 (market data) complete. Phase 3: Strategy C signals working.**
+
+## Working now
+
+- Alpaca **paper** account connected (read-only). Live URLs are refused.
+- Daily bars since 2016 for 15,188 symbols, including 1,954 delisted.
+- Our own adjusted prices, reconciled against Alpaca's (97% of tradeable symbols match to within one day over 11 years).
+- Point-in-time universe with 8 rules: 2,406 eligible on 2026-12-08.
+- Indicator library, tested for look-ahead.
+- Strategy C (swing momentum) produces ranked buy proposals with stops, exit rules and plain-English reasons. **Nothing is traded.**
+- 50 unit tests passing.
+
+## Latest signals
+
+- 2026-12-08: none. SPY is below its 200-day average, so the market filter blocks new buys.
+- 2024-06-28 (an uptrend, as a check): 139 proposals, led by CORZ, AMSC, EAT, BOOT, VITL.
+
+## Open items
+
+1. **Earnings dates** (skip a stock reporting within 3 days) need SEC EDGAR, which asks for a contact email in each request. Until then signals carry a warning.
+2. Strategies A and B need 5-minute data and the $99/month real-time data decision.
+
+## Phase 4 (backtesting): engine done, Strategy C v0.1 failed
+
+- The backtest engine reproduces SPY buy-and-hold (17.9% vs 18.3% a year), and 58 tests pass.
+- Strategy C v0.1: -0.6% a year in 2017-2021 against SPY's +18.3%, and -3.0% a year in 2022-2023. No version tried has an edge. Full write-up: docs/results/strategy_c_v0.1.md.
+- The 2024-onward holdout is untouched, kept for a future version.
+
+## Free-data strategies compared (2026-12-15)
+
+Momentum v0.2 and index trend-following were also tested (docs/results/free_strategy_comparison.md). **Nothing beats buying and holding SPY.** Trend-following on 5 index funds cut the worst drop from 34% to 8% but returned 6.9% a year against 18.3%. 11 versions have been tried in total; the 2024+ holdout is still untouched.
+
+## Decision needed
+
+What the bot should be: a low-drawdown trend-following portfolio (needs an exception to the 10% position limit and a rethink of the 8% shutdown), a simple scheduled index-fund buyer with alerts, or more research.

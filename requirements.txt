@@ -1,0 +1,13 @@
+# Phase 2: market data. Versions pinned to what was installed and tested on 2026-12-08.
+alpaca-py==0.45.0
+polars==2.2.0
+pandas==3.1.2
+pyarrow==26.0.1
+duckdb==2.0.1
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4
+PyYAML==6.0.4
+exchange_calendars==4.13.4
+numpy
+pytest==9.2.0
