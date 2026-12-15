@@ -37,3 +37,7 @@ Momentum v0.2 and index trend-following were also tested (docs/results/free_stra
 The user chose the low-drawdown trend portfolio and approved the rule exceptions. The holdout was used once for it: +7.1% a year, worst drop 9.0% (SPY: +16.8%, 18.8%). The bot runs on Alpaca paper as a weekday scheduled task; its first monthly review is after the close on 2026-12-31. See docs/BOT.md.
 
 **Next:** the user sets up Telegram (docs/BOT.md), then paper-trades for 3-6 months against SPY.
+
+## Weekly experiment (2026-12-15)
+
+The user asked for a weekly bot. Four weekly/rotation versions were tested on 2017-2023 (docs/results/weekly_experiment.md). None beat the monthly bot once risk is counted, and none beat SPY; 15 versions have been tried in total. The bot stays monthly and now sends an evening update each trading day.

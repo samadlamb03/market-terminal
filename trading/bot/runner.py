@@ -153,10 +153,27 @@ def run_once(state: State, broker, bars, notifier, now: datetime, dry_run: bool 
                 msgs.append(f"WARNING: the bot thinks it holds {q} {s}, the paper account shows {held.get(s, 0):g}. "
                             "Was something sold by hand?")
 
-    # 7. Friday status so you know it is alive.
-    if calendar.next_session(last).isocalendar()[1] != last.isocalendar()[1] and not any("Slice value" in m for m in msgs):
-        msgs.append("Weekly status. " + summary(state, prices, rules))
+    # 7. Evening update: today's change in value (once per trading day).
+    if state.last_update != str(last):
+        msgs.insert(0, evening_update(state, prices, last, rules))
+        state.last_update, state.last_equity = str(last), core.equity(state, prices)
     return state, msgs, sent
+
+
+def evening_update(state: State, prices: dict[str, float], day: date, rules: Rules = RULES) -> str:
+    eq = core.equity(state, prices)
+    if not state.holdings and not state.pending:
+        nxt = day
+        while not core.is_month_end(nxt):
+            nxt = calendar.next_session(nxt)
+        return (f"{day:%a %b %d}: not invested yet. The ${eq:,.0f} slice is in cash until the first "
+                f"monthly review after the close on {nxt:%b %d}.")
+    change = eq - state.last_equity
+    total = eq - rules.capital
+    held = ", ".join(f"{s} {q}" for s, q in sorted(state.holdings.items())) or "orders pending"
+    return (f"{day:%a %b %d}: slice ${eq:,.0f}. Today {'+' if change >= 0 else '-'}${abs(change):,.0f} "
+            f"({change / state.last_equity:+.2%}). Since start {'+' if total >= 0 else '-'}${abs(total):,.0f} "
+            f"({total / rules.capital:+.1%}). Holding: {held}.")
 
 
 def main(dry_run: bool = False, force_review: bool = False) -> None:

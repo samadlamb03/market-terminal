@@ -37,6 +37,11 @@ def is_month_end(day: date) -> bool:
     return calendar.next_session(day).month != day.month
 
 
+def is_week_end(day: date) -> bool:
+    """Last trading day of the week (usually Friday; Thursday before a Friday holiday)."""
+    return calendar.next_session(day).isocalendar()[:2] != day.isocalendar()[:2]
+
+
 def row(snap: pl.DataFrame, symbol: str) -> dict | None:
     s = snap.filter(pl.col("symbol") == symbol)
     return None if s.is_empty() else s.row(0, named=True)

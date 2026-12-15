@@ -60,6 +60,8 @@ class State:
     last_targets: dict[str, float] = field(default_factory=dict)
     pending: list[dict] = field(default_factory=list)   # orders sent, not yet confirmed filled
     telegram_offset: int = 0
+    last_update: str | None = None              # session of the last evening update
+    last_equity: float = RULES.capital          # slice value at that update
 
     @classmethod
     def from_dict(cls, d: dict) -> "State":

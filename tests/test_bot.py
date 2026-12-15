@@ -1,4 +1,4 @@
-"""Trend bot tests with a fake broker, fake prices and a fake phone (no network)."""
+﻿"""Trend bot tests with a fake broker, fake prices and a fake phone (no network)."""
 from datetime import date, datetime, timedelta
 
 import numpy as np
@@ -62,7 +62,7 @@ def test_month_end_first_run_buys_all_funds_above_average():
     assert {o["symbol"] for o in sent} == set(core.ASSETS)
     assert all(o["side"] == "buy" and o["qty"] == 19 for o in sent)     # 10,000 x 20% x 99% / $100
     assert st.last_review == "2026-11" and len(st.pending) == 5
-    assert "Monthly review" in msgs[0]
+    assert any("Monthly review" in m for m in msgs)
 
 
 def test_fund_below_average_goes_to_tbills():
@@ -161,3 +161,21 @@ def test_only_the_paper_endpoint_is_accepted():
     from trading.config import Secrets
     with pytest.raises(ValueError):
         Secrets(alpaca_base_url="https://api.alpaca.markets", _env_file=None)
+
+
+def test_evening_update_once_per_day_with_the_days_change():
+    st = State(cash=0, holdings={"SPY": 100},
+               last_equity=9_900, last_update="2026-11-13")
+    day = date(2026, 11, 16)
+    when = datetime(2026, 11, 16, 17, 30, tzinfo=ET)
+    st, msgs, _ = runner.run_once(st, FakeBroker(), make_bars(day, UP), FakePhone(), when)
+    assert msgs[0].startswith("Mon Nov 16: slice $10,000. Today +$100 (+1.01%)")
+    assert st.last_update == "2026-11-16" and st.last_equity == 10_000
+    st, msgs, _ = runner.run_once(st, FakeBroker(), make_bars(day, UP), FakePhone(), when)   # second run, same day
+    assert not any("slice $" in m for m in msgs)
+
+
+def test_evening_update_before_the_first_trade_says_when_it_starts():
+    st, msgs, _ = runner.run_once(State(), FakeBroker(), make_bars(date(2026, 12, 14), UP), FakePhone(),
+                                  datetime(2026, 12, 14, 17, 30, tzinfo=ET))
+    assert "not invested yet" in msgs[0] and "Dec 31" in msgs[0]

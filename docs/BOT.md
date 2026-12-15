@@ -1,4 +1,4 @@
-# The index trend bot (Alpaca PAPER)
+﻿# The index trend bot (Alpaca PAPER)
 
 ## What it does
 
@@ -20,9 +20,9 @@ The bot looks after a pretend $10,000 slice of your Alpaca **paper** account.
 - **Other days it only watches.**
   - If the slice falls 8% below its peak, it alerts you.
   - At 12% below its peak, it pauses itself.
-  - On Fridays it sends a short status.
+  - **Every trading evening it sends one update:** the slice's value, today's change in dollars and percent, and the change since the start.
 
-It trades about 10 times a year, so the day-trading rule never applies. Results so far: `docs/results/trend_holdout.md`.
+It trades about 10 times a year (checking weekly was tested and did worse: `docs/results/weekly_experiment.md`), so the day-trading rule never applies. Results so far: `docs/results/trend_holdout.md`.
 
 ## Phone messages (Telegram, free)
 

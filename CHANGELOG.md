@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 — 2026-12-15 — Weekly experiment; evening updates
+
+### Added
+- The bot now sends an evening update every trading day: slice value, today's change and the change since the start.
+- The trend strategy now takes weekly and rotation options. `research/experiments/compare_weekly.py` tests them; results are in `docs/results/weekly_experiment.md`.
+- 2 tests (82 total).
+
+### Result
+- Weekly checking did not help. GTAA5 weekly made 4.8% a year against 6.9% monthly, with a deeper drop. The faster versions only made more by taking bigger drops, and they lost more in 2022–23. The bot stays monthly.
+
 ## 0.7.0 — 2026-12-15 — Index trend bot on Alpaca paper
 
 ### Added
