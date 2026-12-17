@@ -4,7 +4,7 @@
 
 The bot looks after a pretend $10,000 slice of your Alpaca **paper** account.
 
-- **Every weekday at 5:30 pm Eastern**, Windows Task Scheduler runs a check. The task is called "Market Terminal - Trend Bot (paper)".
+- **Every weekday after the close, GitHub runs a check in the cloud** (`.github/workflows/trend-bot.yml`): about 5:45 pm Eastern, with a backup run at about 8:30 pm in case GitHub starts the first late or skips it. Your PC does not need to be on. The old Windows task is disabled.
 - **On the last trading day of each month**, it looks at five index funds:
 
   | Fund | What it holds |
@@ -46,16 +46,15 @@ Text these to your bot, or run them on the PC:
 | | `python scripts/bot.py preview` | What it would buy and sell if today were month-end (sends nothing) |
 | | `python scripts/bot.py run --dry-run` | Today's check without sending or saving |
 
-Texts are read at the next 5:30 pm check, before any order is sent. A `pause` sent any time before then stops that evening's orders.
+Texts are read at the next evening check, before any order is sent. A `pause` sent any time before then stops that evening's orders.
 
 ## Things to know
 
-- **The PC must be on**, signed in, and connected to the internet at 5:30 pm. If it was off, the check runs when the PC is next on. A missed month-end is caught up within 3 trading days.
+- **Runs in the cloud** on GitHub Actions, free for a public repo. Keys are stored as encrypted GitHub Secrets. GitHub may start a scheduled run late, or occasionally skip one; the backup run covers that, and a missed month-end is caught up within 3 trading days. A manual run: Actions tab → Trend bot (paper) → Run workflow.
 - It tracks only its own $10,000 slice. Anything else in the paper account is ignored. If something it holds was sold by hand, it warns you.
-- Files are kept in `storage/bot/`:
+- Files are kept in `paper_trading/` and committed after every run, so the paper track record is public:
   - `state.json`: what the bot remembers.
   - `journal.jsonl`: every run.
-  - `task.log`: scheduler output.
   - `messages.log`: every message.
-- To stop it completely: open Task Scheduler and disable or delete the task.
+- To stop it completely: GitHub → Actions → Trend bot (paper) → "..." → Disable workflow. To pause trading but keep updates, text `pause`.
 - **Paper only.** The code refuses any Alpaca address other than the paper one. Moving to real money would be a separate decision for you, after months of paper results.

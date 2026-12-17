@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.10.0 — 2026-12-17 — Bot runs in the cloud
+
+### Added
+- GitHub Actions workflow (`.github/workflows/trend-bot.yml`), paper only:
+  - Runs on weekdays after the close, with a backup run.
+  - Takes keys from encrypted GitHub Secrets.
+  - Has a manual "Run workflow" button, with an optional phone test message.
+- The bot's records live in `paper_trading/` (setting `BOT_DIR`) and are committed after each run: a public paper track record.
+- `docs/RUNNING_OPTIONS.md`: what happens when the PC is asleep or off, and the hosting options with costs.
+
+### Changed
+- The Windows scheduled task is disabled. The bot runs in one place only.
+
+### Fixed (found in the first cloud runs)
+- Python on GitHub couldn't find the project's own code (`PYTHONPATH`).
+- Two back-to-back runs clashed when saving. Each run now starts from the latest record.
+
 ## 0.9.0 — 2026-12-17 — Earnings dates from SEC EDGAR
 
 ### Added

@@ -1,4 +1,4 @@
-# Where the bot runs: checked 2026-12-17
+﻿# Where the bot runs: checked 2026-12-17
 
 ## What happens today (Windows PC, scheduled task)
 
@@ -23,7 +23,7 @@ Prices were checked on 2026-12-17 from third-party pricing summaries. Confirm th
 |---|---|---|---|---|
 | **A. Keep the PC**, plus two free tweaks | $0 | Only when the PC is on | 5 minutes, done by you | (1) Set the task to "run whether user is logged on or not": Task Scheduler asks for your Windows password, which you type yourself. (2) Set Windows Update active hours to cover 5-6 pm. Power cuts and crashes still stop it |
 | **B. GitHub Actions** (GitHub's free scheduled jobs) | $0 for a public repo (standard runners are free and unmetered) | Usually within minutes, but GitHub does not guarantee the start time: scheduled jobs can start late at busy times or occasionally be skipped | About an hour to set up | Keys are stored as encrypted GitHub Secrets, never in the code. The bot would commit its paper state and journal to the repo each day, which gives recruiters a public track record and keeps the schedule active (GitHub turns off schedules after 60 days without commits) |
-| **C. Small cloud server** | DigitalOcean from $4/month (512 MB; the $6 plan with 1 GB is safer). Hetzner from about €5.49/month (EU locations; US locations cost much more) | Yes, exactly on time, 24/7 | 1-2 hours, then occasional security updates | The most reliable. You'd manage a small Linux server. Needs a card |
+| **C. Small cloud server** | DigitalOcean from $4/month (512 MB; the $6 plan with 1 GB is safer). Hetzner from about â‚¬5.49/month (EU locations; US locations cost much more) | Yes, exactly on time, 24/7 | 1-2 hours, then occasional security updates | The most reliable. You'd manage a small Linux server. Needs a card |
 | **D. PythonAnywhere** | About $10/month (new free accounts no longer get scheduled tasks) | Yes | About 30 minutes | Easiest hosted Python, but costs more than a server |
 
 Sources:
@@ -34,4 +34,9 @@ Sources:
 
 Run the bot in one place only. Two copies would keep two separate records of the same paper money. The unique order ids stop duplicate orders, but the records would drift apart.
 
-**Not set up yet: waiting for the user's choice.**
+**Chosen 2026-12-17: B, GitHub Actions.**
+- Set up and tested: run #2 sent the test message and committed the record.
+- The Windows task was disabled the same day.
+- Two fixes found in testing:
+  - Python needs to be told where the project code is.
+  - Each run must start from the latest saved record.

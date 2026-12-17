@@ -29,7 +29,10 @@ Updated 2026-12-17. **Index trend bot running on Alpaca paper, with Telegram ale
    - It runs on time when the PC is on and signed in, and should wake the PC from sleep.
    - It does not run while the PC is off or signed out. It catches up when the PC is next on, as on Dec 15 after an unexpected shutdown.
    - Options: keep the PC ($0), GitHub Actions ($0), a cloud server (about $4-6/month) or PythonAnywhere (about $10/month).
-   - Waiting for the user's choice. Nothing has been changed.
+   - **Chosen: GitHub Actions. Running in the cloud since 2026-12-17.**
+     - Weekday runs after the close, plus a backup run. Keys are in encrypted GitHub Secrets.
+     - After each run the bot commits its paper record to `paper_trading/`, a public track record.
+     - Test run #2 sent the phone message and committed the record. The Windows task is disabled.
 3. Strategies A and B need 5-minute data and the $99/month real-time data decision.
 
 ## Phase 4 (backtesting): engine done, Strategy C v0.1 failed
