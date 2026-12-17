@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.0 — 2026-12-17 — Earnings dates from SEC EDGAR
+
+### Added
+- `trading/data/earnings.py`:
+  - Reads earnings release days from 8-K Item 2.02 filings. A filing after the close counts for the next session.
+  - Estimates upcoming dates from the same quarter a year earlier. Measured accuracy: median error 1 session, 95% within 5.
+  - Requests are point in time, cached and rate-limited.
+- Strategy C signals apply the 3-day earnings skip. The blanket "skip NOT applied" warning is replaced by:
+  - a per-stock line, e.g. "next expected around Jan 27";
+  - a per-stock warning for funds and foreign companies.
+- 8 tests (90 total).
+
+### Fixed
+- `calendar.add_sessions` now counts backwards for negative numbers.
+
 ## 0.8.0 — 2026-12-15 — Weekly experiment; evening updates
 
 ### Added

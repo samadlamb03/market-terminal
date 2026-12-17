@@ -1,8 +1,8 @@
-# Strategy specifications (v0.1 hypotheses)
+﻿# Strategy specifications (v0.1 hypotheses)
 
 All numbers are starting hypotheses to test, not tuned values. All strategies are long-only, use completed bars only, and enter at the **next bar's open** after the signal.
 
-## C. Swing momentum (daily) — built first
+## C. Swing momentum (daily) â€” built first
 
 - **Rationale:** stocks that have outperformed tend to keep doing so for weeks to months (Jegadeesh & Titman 1993), possibly because investors under-react to news.
 - **Data:** daily adjusted bars, universe filter, SPY, earnings dates from EDGAR 8-K filings.
@@ -18,7 +18,7 @@ All numbers are starting hypotheses to test, not tuned values. All strategies ar
   - *Minimum volatility 0.75% a day.* Treasury-bill funds (SGOV, BIL, SHV) rise almost every day with tiny moves, so return divided by volatility ranked them #1-15. They are not momentum trades.
   - *Leveraged and inverse funds excluded from the universe* (SOXL, NVDL, TQQQ...), since they are leverage.
   - The stop is 3 ATR below the close, so it varies widely: 2.5% to 36% on 2024-06-28 (median 7%). Position size must come from the stop distance (Phase 5), or volatile names would dominate risk.
-- **Not yet applied:** the earnings skip. Earnings dates come from SEC EDGAR, which needs a contact email in each request. Until then every signal carries a warning saying the skip was not applied.
+- **Earnings skip applied (2026-12-17)** using SEC EDGAR (`trading/data/earnings.py`, see DATA_SOURCES.md). Upcoming dates are estimates, so any session within 5 sessions of the estimate counts as a possible earnings day. Funds and foreign companies have no 8-K earnings filings; their signals carry a warning saying the skip could not be applied to that stock.
 - **First results (proposals only, nothing traded):**
   - 2026-12-08: no signals. SPY closed at $724.36 (matches Robinhood), below its 200-day average of $756.31, so the market filter blocks new buys.
   - 2024-06-28: 139 signals from 155 names in the top 10%. More signals than the 5-position limit is normal; the risk engine takes them in rank order.

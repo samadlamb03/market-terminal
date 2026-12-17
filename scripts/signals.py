@@ -1,4 +1,4 @@
-"""Strategy C signals for one day, from stored data. Proposals only: nothing is traded.
+﻿"""Strategy C signals for one day, from stored data. Proposals only: nothing is traded.
 
 Run:  python scripts/signals.py --date 2026-12-08
 Needs the universe table for that day (python scripts/universe.py --date ...).
@@ -12,6 +12,7 @@ import duckdb
 import polars as pl
 
 from trading.config import STORAGE
+from trading.data import earnings
 from trading.features.indicators import add_standard
 from trading.strategies import swing_momentum as sm
 
@@ -34,7 +35,7 @@ def main() -> None:
                       f"WHERE session BETWEEN DATE '{day - timedelta(days=550)}' AND DATE '{day}'").pl()
     feats = add_standard(bars)
 
-    signals, summary = sm.generate(feats, uni, day, earnings=None)
+    signals, summary = sm.generate(feats, uni, day, earnings=earnings.lookup)
     print(json.dumps(summary, indent=2, default=str))
     for s in signals:
         print(f"\n{s.symbol:6} entry {s.entry_session} open | ref {s.reference_price:.2f} | "

@@ -48,9 +48,9 @@ def next_session(day: date) -> date:
 
 
 def add_sessions(day: date, n: int) -> date:
-    """The trading day n sessions after `day` (n >= 1)."""
-    for _ in range(n):
-        day = next_session(day)
+    """The trading day n sessions after `day` (n < 0: before it)."""
+    for _ in range(abs(n)):
+        day = next_session(day) if n > 0 else previous_session(day)
     return day
 
 

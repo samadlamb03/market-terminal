@@ -19,7 +19,12 @@ Updated 2026-12-17. **Index trend bot running on Alpaca paper, with Telegram ale
 
 ## Open items
 
-1. **Earnings dates** (skip a stock reporting within 3 days) need SEC EDGAR, which asks for a contact email in each request. Until then signals carry a warning.
+1. ~~Earnings dates~~ **Done 2026-12-17.**
+   - Signals now skip stocks with earnings expected within 3 trading days, using SEC EDGAR 8-K Item 2.02 filings.
+   - Upcoming dates are estimates: the median error is 1 session, and 95% are within 5.
+   - Funds and foreign companies can't be checked, and their signals say so.
+   - On 2024-06-28, 1 of 139 proposals was skipped, and 30 had no SEC earnings data.
+   - Details are in DATA_SOURCES.md.
 2. Strategies A and B need 5-minute data and the $99/month real-time data decision.
 
 ## Phase 4 (backtesting): engine done, Strategy C v0.1 failed

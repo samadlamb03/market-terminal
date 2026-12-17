@@ -1,4 +1,4 @@
-"""Strategy C: swing momentum on daily bars (docs/STRATEGIES.md).
+﻿"""Strategy C: swing momentum on daily bars (docs/STRATEGIES.md).
 
 Plain English: every evening, rank the tradeable stocks by how steadily they have risen
 over the last ~3 months (return divided by volatility, ignoring the last week, which
@@ -93,7 +93,8 @@ def generate(features: pl.DataFrame, eligible: pl.DataFrame, day: date,
              earnings: dict[str, list[date]] | None = None, p: Params = P) -> tuple[list[Signal], dict]:
     """Signals for `day`. `features`: indicators.add_standard output (any symbols, bars <= day).
     `eligible`: the universe table for `day` (symbol, eligible, med_dollar_volume).
-    `earnings`: symbol -> announcement dates; None means the data is unavailable.
+    `earnings`: symbol -> earnings sessions, or a lookup function (symbols, day) -> EarningsInfo
+    (trading/data/earnings.py); None means the data is unavailable.
     Returns the signals and a summary of how many names each rule removed."""
     bull, reg = regime(features, day, p)
     summary = {"day": str(day), "regime_ok": bull, **reg}
@@ -112,14 +113,21 @@ def generate(features: pl.DataFrame, eligible: pl.DataFrame, day: date,
 
     entry_day = calendar.next_session(day)
     horizon = calendar.sessions(entry_day, calendar.add_sessions(day, p.earnings_buffer))
+    if callable(earnings):                       # a lookup (trading.data.earnings.lookup): only the picks
+        info = earnings(picks["symbol"].to_list(), day)
+        dates, notes, unknown = info.dates, info.notes, info.unknown
+    else:
+        dates, notes, unknown = earnings, {}, set()
     signals, skipped_earnings = [], 0
     for r in picks.iter_rows(named=True):
         warnings = []
-        if earnings is None:
+        if dates is None:
             warnings.append("Earnings dates not available: the 3-day earnings skip was NOT applied.")
-        elif any(d in horizon for d in earnings.get(r["symbol"], [])):
+        elif any(d in horizon for d in dates.get(r["symbol"], [])):
             skipped_earnings += 1
             continue
+        if r["symbol"] in unknown:
+            warnings.append(notes[r["symbol"]])
         stop_pct = r["stop_pct"]
         ref = r["close"]
         feats = {k: r[k] for k in ["score", "rank", "ret_60d_skip5", "vol_60d_skip5", "ret_20d",
@@ -135,10 +143,12 @@ def generate(features: pl.DataFrame, eligible: pl.DataFrame, day: date,
             expected_holding="5-20 trading days",
             volatility_20d=r["vol_20d"], regime="bull (SPY above 200-day average)",
             liquidity_usd=r["med_dollar_volume"], features=feats,
-            explanation=explain(r, int(r["rank"]), top_n, stop_pct, reg),
+            explanation=explain(r, int(r["rank"]), top_n, stop_pct, reg)
+                        + ("" if r["symbol"] in unknown or r["symbol"] not in notes else " " + notes[r["symbol"]]),
             warnings=warnings,
         ))
-    summary["skipped_earnings"] = skipped_earnings if earnings is not None else None
+    summary["skipped_earnings"] = skipped_earnings if dates is not None else None
+    summary["earnings_unknown"] = len([s for s in signals if s.symbol in unknown])
     summary["signals"] = len(signals)
     return signals, summary
 
