@@ -53,7 +53,9 @@ No strategy in this repository has been shown to be profitable. Results, includi
 | 4. Backtesting | Engine built and checked against SPY. Strategy C v0.1: **no edge** ([results](docs/results/strategy_c_v0.1.md)). Momentum v0.2 and index trend-following: neither beats SPY ([comparison](docs/results/free_strategy_comparison.md)) |
 | Paper bot | Index trend bot running on Alpaca paper, monthly, in the cloud (GitHub Actions), with phone alerts ([guide](docs/BOT.md), [final exam](docs/results/trend_holdout.md)) |
 | Dashboard | First slice done: password-protected Streamlit page ([guide](docs/DASHBOARD.md)) |
-| 5-9 | Not started |
+| 5. Risk | Bot-level limits done; general risk engine not started |
+| 8. Forward test | Started: first trades Jan 2027, results vs SPY after 3-6 months |
+| 9. Advanced research | Not started |
 
 Details: [docs/ROADMAP.md](docs/ROADMAP.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
