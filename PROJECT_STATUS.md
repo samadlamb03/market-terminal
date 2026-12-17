@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-15. **Phase 2 (market data) complete. Phase 3: Strategy C signals working.**
+Updated 2026-12-17. **Index trend bot running on Alpaca paper, with Telegram alerts.** Research phases 2-4 complete.
 
 ## Working now
 
@@ -36,7 +36,9 @@ Momentum v0.2 and index trend-following were also tested (docs/results/free_stra
 
 The user chose the low-drawdown trend portfolio and approved the rule exceptions. The holdout was used once for it: +7.1% a year, worst drop 9.0% (SPY: +16.8%, 18.8%). The bot runs on Alpaca paper as a weekday scheduled task; its first monthly review is after the close on 2026-12-31. See docs/BOT.md.
 
-**Next:** the user sets up Telegram (docs/BOT.md), then paper-trades for 3-6 months against SPY.
+**Telegram alerts working (confirmed 2026-12-17).** Phone messages go to the user's private Telegram bot. The evening updates for Dec 15 and Dec 16 were delivered by the scheduled task, and a test alert sent on Dec 17 was accepted by Telegram. The Dec 15 run happened at 1:16 am instead of 5:30 pm, probably because the PC was asleep; see the open item on keeping the bot running.
+
+**Next:** paper-trade for 3-6 months against SPY. The first monthly review is after the close on 2026-12-31.
 
 ## Weekly experiment (2026-12-15)
 
