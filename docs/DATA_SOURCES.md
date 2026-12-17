@@ -17,7 +17,7 @@ Nothing here has been purchased. No paid plan is used without explicit approval.
 | **FRED / ALFRED** | $0 (free key) | Treasury yields, rates, inflation, employment. ALFRED gives the values as first published (point-in-time). | Macro only. | fred.stlouisfed.org |
 | **SEC EDGAR** | $0 (no key; needs a contact email in the request header) | Filings with exact acceptance timestamps. 8-K item 2.02 gives a point-in-time earnings announcement time. | 10 requests/second. Parsing work. | sec.gov/edgar |
 | **Cboe** | $0 for VIX history download | VIX index history. | Index level only. | cboe.com |
-| **Benzinga** | Paid | News feed. | Not needed for the MVP. | â€” |
+| **Benzinga** | Paid | News feed. | Not needed for the MVP. | — |
 
 ## Recommendation: start on $0
 
@@ -73,11 +73,11 @@ Delisted names are downloaded with `python scripts/backfill.py --include-inactiv
 
 ## Adjusted prices: we build our own (2026-12-09)
 
-Alpaca's split- and dividend-adjusted history produced **negative prices** for IP and JTAI. IP's total return from 2016 came out at âˆ’201%, which is impossible. Cause: spin-offs (IP spun off Sylvamo in 2021 and another company on 7 Dec 2026) were not adjusted with the new company's price.
+Alpaca's split- and dividend-adjusted history produced **negative prices** for IP and JTAI. IP's total return from 2016 came out at −201%, which is impossible. Cause: spin-offs (IP spun off Sylvamo in 2021 and another company on 7 Dec 2026) were not adjusted with the new company's price.
 
-Decision: adjusted prices are computed in-house (`trading/data/adjust.py`) from **raw bars + Alpaca's corporate-actions records** (splits, reverse splits, stock dividends, cash dividends, spin-offs), using the CRSP-style factor (P âˆ’ D) / P with P = prior raw close. Spin-offs are valued at the new company's first close. Events that would give a non-positive factor, a "dividend" above 50% of the price, or a spin-off with no price are **not applied**; they are logged in `storage/adjustment_log.parquet` and the surrounding days are flagged `suspect`.
+Decision: adjusted prices are computed in-house (`trading/data/adjust.py`) from **raw bars + Alpaca's corporate-actions records** (splits, reverse splits, stock dividends, cash dividends, spin-offs), using the CRSP-style factor (P − D) / P with P = prior raw close. Spin-offs are valued at the new company's first close. Events that would give a non-positive factor, a "dividend" above 50% of the price, or a spin-off with no price are **not applied**; they are logged in `storage/adjustment_log.parquet` and the surrounding days are flagged `suspect`.
 
-Sample check, total return 2016 to Dec 2026, ours vs Alpaca: SPY +324.4% / +324.4%, AAPL +1395.7% / +1395.8%, NFLX +440.7% / +440.5%, KO +219.5% / +221.3%, IP **+52.1% / âˆ’201.0%**.
+Sample check, total return 2016 to Dec 2026, ours vs Alpaca: SPY +324.4% / +324.4%, AAPL +1395.7% / +1395.8%, NFLX +440.7% / +440.5%, KO +219.5% / +221.3%, IP **+52.1% / −201.0%**.
 
 ### Reconciliation with Alpaca's adjusted series (2026-12-14)
 
@@ -85,7 +85,7 @@ Every symbol's daily returns from our `adj` series were compared with Alpaca's `
 
 | Step | Symbols identical (within 0.5%) on every day | What was wrong |
 |---|---|---|
-| First full build | 71.7% | alpaca-py's `CorporateActionsRequest` has a default `limit=1000` that **silently truncates**. In each 100-symbol batch, symbols late in the alphabet got no dividends (AGNC showed âˆ’57% since 2016 instead of +68%). Fixed with `limit=None` and a warning on round row counts. |
+| First full build | 71.7% | alpaca-py's `CorporateActionsRequest` has a default `limit=1000` that **silently truncates**. In each 100-symbol batch, symbols late in the alphabet got no dividends (AGNC showed −57% since 2016 instead of +68%). Fixed with `limit=None` and a warning on round row counts. |
 | Uncapped | 91.7% | **Ticker changes.** Dividends are filed under the ticker in use at the time (BNY's pre-rename dividends sit under BK). Fixed by following rename chains (DOC â† PEAK â† HCP) and taking each event only from the ticker valid on its date. |
 | Renames followed | 94.1% | **Mergers filed as renames** (GNTY "renamed" to GBCI when Glacier acquired Guaranty). For each of 1,522 renamed symbols both interpretations are built and the one closer to Alpaca's returns is kept: 517 followed, 1,005 treated as mergers (`storage/rename_choices.parquet`). |
 | Final | **94.3% of all symbols; 89.8% of tradeable symbols identical, 97.2% within one day** | 230 symbols (72 of 2,567 eligible on 2026-12-08) still differ on 2+ days. With only two sources we can't tell which is right, so they are listed in `storage/disputed_adjustments.parquet` and **excluded from the universe by default**. |
@@ -103,9 +103,9 @@ Alpaca files a renamed company's old history under the new ticker as well. Befor
 Alpaca's asset list (exchange, status) is a snapshot of **today**, not of past dates. A stock that moved from Nasdaq to OTC last year is shown as OTC for all of history. Symbols with prices but no exchange on today's list are excluded (fail-safe). Names are today's too, so a reused ticker inherits the new owner's name: ANSS was Ansys until its 2025 acquisition, and is now a leveraged ETF, so the leveraged-fund rule wrongly drops Ansys from past universes. A true point-in-time security master would need a paid source.
 
 Which series to use:
-- `raw` â€” what traded. Universe filters (price, dollar volume) and fill prices.
-- `adj` â€” our adjusted series. Returns, indicators, signals.
-- `all` â€” Alpaca's adjusted series. Cross-check only.
+- `raw` — what traded. Universe filters (price, dollar volume) and fill prices.
+- `adj` — our adjusted series. Returns, indicators, signals.
+- `all` — Alpaca's adjusted series. Cross-check only.
 
 ## Earnings dates from SEC EDGAR (2026-12-17)
 

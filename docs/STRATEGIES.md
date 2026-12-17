@@ -2,7 +2,7 @@
 
 All numbers are starting hypotheses to test, not tuned values. All strategies are long-only, use completed bars only, and enter at the **next bar's open** after the signal.
 
-## C. Swing momentum (daily) â€” built first
+## C. Swing momentum (daily) — built first
 
 - **Rationale:** stocks that have outperformed tend to keep doing so for weeks to months (Jegadeesh & Titman 1993), possibly because investors under-react to news.
 - **Data:** daily adjusted bars, universe filter, SPY, earnings dates from EDGAR 8-K filings.
