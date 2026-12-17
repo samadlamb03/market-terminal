@@ -1,0 +1,65 @@
+﻿# Daily check of the index trend bot (Alpaca PAPER only), run by GitHub in the cloud.
+# Trades only after the last trading day of each month; other days it sends the evening update.
+#
+# Two scheduled times on purpose: GitHub can start scheduled jobs late or occasionally skip one.
+# The second run is a backup; the bot ignores a second run on the same day (no repeat messages,
+# and order ids are unique per month so nothing can be bought twice).
+# Times are UTC: 22:45 = 5:45 pm ET in winter (6:45 pm in summer); 01:30 = 8:30 pm ET in winter.
+
+name: Trend bot (paper)
+
+on:
+  schedule:
+    - cron: "45 22 * * 1-5"
+    - cron: "30 1 * * 2-6"
+  workflow_dispatch:              # "Run workflow" button for a manual run
+    inputs:
+      test_message:
+        description: "Also send a test message to the phone"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write                # to commit the paper_trading/ record
+
+concurrency:
+  group: trend-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Run the daily check
+        env:
+          BOT_DIR: paper_trading
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_BASE_URL: https://paper-api.alpaca.markets
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ inputs.test_message }}" = "true" ]; then python scripts/bot.py test-message; fi
+          python scripts/bot.py run
+
+      - name: Save the paper record
+        if: always()
+        run: |
+          git config user.name "trend-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paper_trading
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Paper record $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

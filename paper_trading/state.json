@@ -1,0 +1,14 @@
+{
+  "cash": 10000.0,
+  "holdings": {},
+  "peak": 10000.0,
+  "paused": false,
+  "pause_reason": null,
+  "alerted": false,
+  "last_review": null,
+  "last_targets": {},
+  "pending": [],
+  "telegram_offset": 842659305,
+  "last_update": "2026-12-16",
+  "last_equity": 10000.0
+}

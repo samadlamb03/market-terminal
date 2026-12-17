@@ -1,4 +1,4 @@
-"""One daily check of the trend bot, run after the close by Windows Task Scheduler.
+﻿"""One daily check of the trend bot, run after the close by Windows Task Scheduler.
 
 Each run: confirm last month's orders filled -> read your phone commands -> get prices ->
 check the loss limits -> on month-end, decide and send orders for the next open -> message you.
@@ -16,10 +16,10 @@ import polars as pl
 
 from trading.bot import core
 from trading.bot.core import NAMES, RULES, Rules, State
-from trading.config import STORAGE
+from trading.config import BOT_DIR
 from trading.data import calendar
 
-DIR = STORAGE / "bot"
+DIR = BOT_DIR
 STATE = DIR / "state.json"
 JOURNAL = DIR / "journal.jsonl"
 ET = ZoneInfo("America/New_York")

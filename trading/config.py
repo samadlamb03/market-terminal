@@ -1,4 +1,4 @@
-"""Settings: secrets come from .env, research parameters from configs/*.yaml.
+﻿"""Settings: secrets come from .env, research parameters from configs/*.yaml.
 
 Plain English: this file is the single place the app learns its API keys and
 its rules. It also enforces the most important safety rule in the project:
@@ -6,6 +6,7 @@ the only broker address it will ever accept is Alpaca's PAPER endpoint.
 """
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -74,3 +75,7 @@ def secrets() -> Secrets:
 
 
 STORAGE = REPO_ROOT / "storage"
+# Where the trend bot keeps its records. In the cloud (GitHub Actions) this is the committed
+# folder paper_trading/, so the paper track record is public and survives between runs.
+_bot_dir = Path(os.environ.get("BOT_DIR", "")) if os.environ.get("BOT_DIR") else STORAGE / "bot"
+BOT_DIR = _bot_dir if _bot_dir.is_absolute() else REPO_ROOT / _bot_dir

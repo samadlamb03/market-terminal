@@ -1,4 +1,4 @@
-"""Phone messages through Telegram (free), plus the pause/resume/status commands.
+﻿"""Phone messages through Telegram (free), plus the pause/resume/status commands.
 
 Setup (once): in Telegram, message @BotFather, send /newbot, and put the token it gives you
 in .env as TELEGRAM_BOT_TOKEN. Then send any message to your new bot and run
@@ -14,9 +14,9 @@ import urllib.parse
 import urllib.request
 from datetime import datetime
 
-from trading.config import STORAGE, secrets
+from trading.config import BOT_DIR, secrets
 
-LOG = STORAGE / "bot" / "messages.log"
+LOG = BOT_DIR / "messages.log"
 COMMANDS = {"pause", "resume", "status"}
 
 
