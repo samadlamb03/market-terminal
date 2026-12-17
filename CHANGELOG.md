@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.1 — 2026-12-17 — README for recruiters
+
+### Added
+- A "For recruiters" section at the top of the README covering:
+  - what the project does;
+  - the key results, including that no strategy beat SPY and that the trend bot reduced the drawdown;
+  - the skills it shows;
+  - a dashboard screenshot.
+
 ## 0.11.0 — 2026-12-17 — Dashboard, first slice
 
 ### Added

@@ -38,7 +38,8 @@ Updated 2026-12-17. **Index trend bot running on Alpaca paper, with Telegram ale
    - It also charts the final-exam backtest against SPY.
    - It only reads data; it never places orders. The password lives in `.streamlit/secrets.toml`, which is gitignored.
    - It runs on the PC for now. Free hosting on Streamlit Community Cloud is optional and not set up.
-4. Strategies A and B need 5-minute data and the $99/month real-time data decision.
+4. **README "For recruiters" section: done 2026-12-17.** It covers what the project does, the key results (no strategy beat SPY; the trend bot halved the worst drop), the skills it shows and a dashboard screenshot (`docs/images/dashboard.jpg`).
+5. Strategies A and B need 5-minute data and the $99/month real-time data decision.
 
 ## Phase 4 (backtesting): engine done, Strategy C v0.1 failed
 

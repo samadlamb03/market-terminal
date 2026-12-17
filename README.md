@@ -1,5 +1,41 @@
 # market-terminal
 
+## For recruiters
+
+**What it is:** a research lab for testing trading ideas honestly, and a small bot that runs the one idea that held up. The bot trades **paper money only** on Alpaca. It holds five index funds (US stocks, international stocks, Treasuries, real estate, commodities) while each is above its 200-day average, and moves that slice to T-bills when it isn't. It runs itself in the cloud every weekday, texts me a plain-English update, and publishes its record in [`paper_trading/`](paper_trading/).
+
+**Key results (honest version):**
+- **No strategy beat simply holding SPY.** I tested 15 versions across momentum, swing-trading and trend-following. Each was judged on data it never saw during design, and the scores were adjusted for the number of tries.
+- **The trend bot cut the worst drop roughly in half.** On a 2024–2026 holdout, run once and never re-tuned:
+
+  | | Trend bot | SPY buy and hold |
+  |---|---|---|
+  | Yearly return | +7.1% | +16.8% |
+  | Worst drop | **−9.0%** | −18.8% |
+  | Volatility | 7.6% | 16.1% |
+
+  It trades return for stability. That is a "lose less" result, not market-beating skill ([write-up](docs/results/trend_holdout.md)).
+
+**Skills it shows:**
+- **Financial data engineering:** 11 years of daily prices for 15,000+ US securities, including 1,954 delisted ones to avoid survivorship bias. I computed my own split- and dividend-adjusted prices and reconciled them against the vendor's.
+- **Backtesting without fooling myself:**
+  - No look-ahead, with real trading costs.
+  - Separate development, validation and holdout periods.
+  - The Deflated Sharpe ratio to account for many tries.
+  - Failures written up as carefully as successes ([Strategy C](docs/results/strategy_c_v0.1.md), [comparison](docs/results/free_strategy_comparison.md)).
+- **Risk management:** position limits, an 8% drawdown alert and an automatic pause at 12%.
+- **Automation and APIs:** Python, Alpaca's brokerage API, SEC EDGAR filings (earnings dates), GitHub Actions scheduling and Telegram alerts.
+- **Software quality:** 98 automated tests, keys kept out of the code, and no live-trading path.
+- **Communication:** every signal comes with a plain-English reason, and the dashboard is built for non-programmers.
+
+**Dashboard** (password-protected, read-only; [guide](docs/DASHBOARD.md)):
+
+![Trend bot dashboard: value vs SPY, positions, the 2024–2026 backtest chart and today's signals](docs/images/dashboard.jpg)
+
+---
+
+## About the project
+
 A personal quantitative research lab and **paper-only** trading platform for US stocks and ETFs.
 It scans a dynamic universe, tests rules-based strategies without look-ahead bias, sizes trades through an
 independent risk engine, and (later) paper trades on Alpaca. There is no live-trading code path: the app
@@ -15,7 +51,8 @@ No strategy in this repository has been shown to be profitable. Results, includi
 | 2. Market data | Done: 15,188 symbols since 2016 incl. delisted; own adjusted prices reconciled against Alpaca |
 | 3. Strategies | Strategy C (swing momentum) signals working; A and B later |
 | 4. Backtesting | Engine built and checked against SPY. Strategy C v0.1: **no edge** ([results](docs/results/strategy_c_v0.1.md)). Momentum v0.2 and index trend-following: neither beats SPY ([comparison](docs/results/free_strategy_comparison.md)) |
-| Paper bot | Index trend bot running on Alpaca paper, monthly, with phone alerts ([guide](docs/BOT.md), [final exam](docs/results/trend_holdout.md)) |
+| Paper bot | Index trend bot running on Alpaca paper, monthly, in the cloud (GitHub Actions), with phone alerts ([guide](docs/BOT.md), [final exam](docs/results/trend_holdout.md)) |
+| Dashboard | First slice done: password-protected Streamlit page ([guide](docs/DASHBOARD.md)) |
 | 5-9 | Not started |
 
 Details: [docs/ROADMAP.md](docs/ROADMAP.md) and [PROJECT_STATUS.md](PROJECT_STATUS.md).
@@ -47,7 +84,9 @@ Copy-Item .env.example .env      # then open .env and paste your Alpaca PAPER ke
 ## Layout
 
 ```
-trading/      platform code (data, universe, features, strategies; risk and backtesting to come)
+trading/      platform code (data, universe, features, strategies, backtesting, the paper bot)
+dashboard/    the Streamlit dashboard
+paper_trading/ the bot's public paper record, committed after each cloud run
 scripts/      command-line entry points
 configs/      research parameters (YAML)
 research/     experiments, never imported by trading/
