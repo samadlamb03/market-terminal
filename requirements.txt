@@ -11,3 +11,4 @@ PyYAML==6.0.4
 exchange_calendars==4.13.4
 numpy
 pytest==9.2.0
+streamlit==1.68.0   # dashboard (Phase 6)

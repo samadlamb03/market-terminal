@@ -33,7 +33,12 @@ Updated 2026-12-17. **Index trend bot running on Alpaca paper, with Telegram ale
      - Weekday runs after the close, plus a backup run. Keys are in encrypted GitHub Secrets.
      - After each run the bot commits its paper record to `paper_trading/`, a public track record.
      - Test run #2 sent the phone message and committed the record. The Windows task is disabled.
-3. Strategies A and B need 5-minute data and the $99/month real-time data decision.
+3. **Dashboard, first slice: done 2026-12-17** (`dashboard/`, guide in docs/DASHBOARD.md).
+   - A password-protected Streamlit page. It shows positions, recent trades, P&L vs the same money in SPY, and today's signal for each fund with a plain-English reason.
+   - It also charts the final-exam backtest against SPY.
+   - It only reads data; it never places orders. The password lives in `.streamlit/secrets.toml`, which is gitignored.
+   - It runs on the PC for now. Free hosting on Streamlit Community Cloud is optional and not set up.
+4. Strategies A and B need 5-minute data and the $99/month real-time data decision.
 
 ## Phase 4 (backtesting): engine done, Strategy C v0.1 failed
 

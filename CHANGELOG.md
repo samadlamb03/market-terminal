@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.0 — 2026-12-17 — Dashboard, first slice
+
+### Added
+- A password-protected Streamlit dashboard (`dashboard/app.py`, read-only) showing:
+  - positions and recent trades;
+  - P&L vs the same money in SPY;
+  - the final-exam backtest chart;
+  - today's signals with plain-English reasons.
+- `dashboard/data.py` with 8 tests. Total: 98 tests.
+- `docs/results/trend_holdout_equity.csv`: the holdout equity curve vs SPY, so the chart works without local data.
+- `docs/DASHBOARD.md`. The password lives in `.streamlit/secrets.toml` (gitignored); the repo has only a template.
+
 ## 0.10.0 — 2026-12-17 — Bot runs in the cloud
 
 ### Added
