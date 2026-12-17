@@ -44,6 +44,7 @@ jobs:
       - name: Run the daily check
         env:
           BOT_DIR: paper_trading
+          PYTHONPATH: ${{ github.workspace }}     # so Python finds the project's own "trading" package
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           ALPACA_BASE_URL: https://paper-api.alpaca.markets
