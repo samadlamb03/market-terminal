@@ -28,7 +28,7 @@
 - **Software quality:** 98 automated tests, keys kept out of the code, and no live-trading path.
 - **Communication:** every signal comes with a plain-English reason, and the dashboard is built for non-programmers.
 
-**Dashboard** (password-protected, read-only; [guide](docs/DASHBOARD.md)):
+**Dashboard:** live at **[market-terminal-trend-bot.streamlit.app](https://market-terminal-trend-bot.streamlit.app)** (password-protected, read-only; password on request; [guide](docs/DASHBOARD.md)):
 
 ![Trend bot dashboard: value vs SPY, positions, the 2024–2026 backtest chart and today's signals](docs/images/dashboard.jpg)
 

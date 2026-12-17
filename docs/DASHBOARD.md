@@ -23,7 +23,9 @@ A small, password-protected web page for the trend bot (paper trading only). It 
 
 On the PC, the Alpaca paper keys come from `.env`, as for the bot.
 
-## Optional: host it free on Streamlit Community Cloud (not set up)
+## Online: Streamlit Community Cloud (set up 2026-12-17)
+
+Live at https://market-terminal-trend-bot.streamlit.app (free). It redeploys automatically whenever main changes, including the bot's daily record commits. To set it up again:
 
 1. On share.streamlit.io, sign in with GitHub and choose this repo, branch `main`, file `dashboard/app.py`.
 2. In the app's **Settings → Secrets**, paste `dashboard_password`, `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (paper keys).

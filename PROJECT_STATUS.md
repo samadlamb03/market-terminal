@@ -37,7 +37,7 @@ Updated 2026-12-17. **Index trend bot running on Alpaca paper, with Telegram ale
    - A password-protected Streamlit page. It shows positions, recent trades, P&L vs the same money in SPY, and today's signal for each fund with a plain-English reason.
    - It also charts the final-exam backtest against SPY.
    - It only reads data; it never places orders. The password lives in `.streamlit/secrets.toml`, which is gitignored.
-   - It runs on the PC for now. Free hosting on Streamlit Community Cloud is optional and not set up.
+   - Live online (free, Streamlit Community Cloud): https://market-terminal-trend-bot.streamlit.app. Keys and password are in Streamlit's encrypted secrets.
 4. **README "For recruiters" section: done 2026-12-17.** It covers what the project does, the key results (no strategy beat SPY; the trend bot halved the worst drop), the skills it shows and a dashboard screenshot (`docs/images/dashboard.jpg`).
 5. Strategies A and B need 5-minute data and the $99/month real-time data decision.
 
