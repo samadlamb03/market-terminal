@@ -25,7 +25,12 @@ Updated 2026-12-17. **Index trend bot running on Alpaca paper, with Telegram ale
    - Funds and foreign companies can't be checked, and their signals say so.
    - On 2024-06-28, 1 of 139 proposals was skipped, and 30 had no SEC earnings data.
    - Details are in DATA_SOURCES.md.
-2. Strategies A and B need 5-minute data and the $99/month real-time data decision.
+2. **Where the bot runs** (checked 2026-12-17, docs/RUNNING_OPTIONS.md).
+   - It runs on time when the PC is on and signed in, and should wake the PC from sleep.
+   - It does not run while the PC is off or signed out. It catches up when the PC is next on, as on Dec 15 after an unexpected shutdown.
+   - Options: keep the PC ($0), GitHub Actions ($0), a cloud server (about $4-6/month) or PythonAnywhere (about $10/month).
+   - Waiting for the user's choice. Nothing has been changed.
+3. Strategies A and B need 5-minute data and the $99/month real-time data decision.
 
 ## Phase 4 (backtesting): engine done, Strategy C v0.1 failed
 
