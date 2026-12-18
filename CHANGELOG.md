@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.0 — 2026-12-18 — Ten-year replay of the bot's own code
+
+### Added
+- `research/experiments/bot_replay.py` runs the live bot's functions (`trading/bot/core.py`) day by day from 2017 to 2026, with trading costs and no rule changes.
+  - The bot matches the research engine to within 0.9%.
+  - Results: +5.3% a year with a 9.8% worst drop, vs SPY's +14.2% and 33.8%.
+  - Write-up: `docs/results/bot_replay.md`.
+- The dashboard has a third chart tab: "10 years (bot's own code)".
+
 ## 0.11.1 — 2026-12-17 — README for recruiters
 
 ### Added

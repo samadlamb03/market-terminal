@@ -126,7 +126,8 @@ with right:
 
 # ---------- P&L vs SPY ----------
 st.subheader("Profit and loss vs SPY")
-tab_live, tab_test = st.tabs(["Live paper record", "Final exam (2024–2026 backtest)"])
+tab_live, tab_test, tab_long = st.tabs(["Live paper record", "Final exam (2024–2026 backtest)",
+                                        "10 years (2017–2026, bot's own code)"])
 
 
 def line_chart(df: pl.DataFrame, names: dict[str, str]):
@@ -154,6 +155,12 @@ with tab_test:
                     use_container_width=True)
     st.caption("Untouched test period, run once. Trend strategy: +7.1% a year, worst drop 9.0%. "
                "SPY: +16.8% a year, worst drop 18.8%. It gave up return in exchange for about half the drawdown.")
+with tab_long:
+    st.altair_chart(line_chart(data.replay_curve(), {"trend_bot": "Trend bot", "spy_buy_and_hold": "SPY (buy and hold)"}),
+                    use_container_width=True)
+    st.caption("The live bot's own code replayed through ten years, with trading costs and no rule changes. "
+               "Bot: +5.3% a year, worst drop 9.8%. SPY: +14.2% a year, worst drop 33.8%. "
+               "In the 2020 crash the bot fell 5.3% vs SPY's 33.8%. The bot matches the research engine to within 0.9%.")
 
 # ---------- today's signals ----------
 st.subheader("Today's signals")

@@ -14,6 +14,8 @@
   | Worst drop | **−9.0%** | −18.8% |
   | Volatility | 7.6% | 16.1% |
 
+- **The live bot's code was replayed through ten years** (2017–2026), with costs and no rule changes. It fell 5.3% in the 2020 crash vs SPY's 33.8%, and earned +5.3% a year vs SPY's +14.2% ([replay](docs/results/bot_replay.md)).
+
   It trades return for stability. That is a "lose less" result, not market-beating skill ([write-up](docs/results/trend_holdout.md)).
 
 **Skills it shows:**

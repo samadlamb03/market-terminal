@@ -41,6 +41,13 @@ Updated 2026-12-17. **Index trend bot running on Alpaca paper, with Telegram ale
 4. **README "For recruiters" section: done 2026-12-17.** It covers what the project does, the key results (no strategy beat SPY; the trend bot halved the worst drop), the skills it shows and a dashboard screenshot (`docs/images/dashboard.jpg`).
 5. Strategies A and B need 5-minute data and the $99/month real-time data decision.
 
+## Bot replay, 2017-2026 (2026-12-18)
+
+- The live bot's own code was replayed through ten years with costs. It matches the research engine to within 0.9%.
+- Bot: +5.3% a year, worst drop 9.8%. SPY: +14.2% a year, worst drop 33.8%.
+- In the 2020 crash the bot fell 5.3% vs SPY's 33.8%; in the 2022 bear market, 4.0% vs 24.5%.
+- The 12% pause never triggered. Details: docs/results/bot_replay.md.
+
 ## Phase 4 (backtesting): engine done, Strategy C v0.1 failed
 
 - The backtest engine reproduces SPY buy-and-hold (17.9% vs 18.3% a year), and 58 tests pass.

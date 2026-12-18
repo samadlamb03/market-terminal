@@ -75,3 +75,9 @@ def test_recent_messages_newest_first(tmp_path, monkeypatch):
 def test_holdout_curve_file_is_committed_and_readable():
     c = data.holdout_curve()
     assert c.columns == ["session", "trend_strategy", "spy_buy_and_hold"] and c.height > 700
+
+
+def test_replay_curve_file_is_committed_and_readable():
+    c = data.replay_curve()
+    assert c.columns == ["session", "trend_bot", "spy_buy_and_hold"] and c.height > 2400
+    assert c["trend_bot"][0] == pytest.approx(10_000, rel=0.01)

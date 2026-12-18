@@ -135,6 +135,11 @@ def holdout_curve() -> pl.DataFrame:
     return pl.read_csv(HOLDOUT_CSV, try_parse_dates=True)
 
 
+def replay_curve() -> pl.DataFrame:
+    """The bot's own code replayed 2017-2026 (research/experiments/bot_replay.py)."""
+    return pl.read_csv(REPO_ROOT / "docs" / "results" / "bot_replay_equity.csv", try_parse_dates=True)
+
+
 def recent_messages(n: int = 3) -> list[tuple[str, str]]:
     """The bot's last n messages as (time, text), newest first."""
     p = PAPER_DIR / "messages.log"
