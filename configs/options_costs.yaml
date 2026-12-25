@@ -1,0 +1,48 @@
+note: Median half-spread as a share of the mid price, from Alpaca indicative quotes
+  on 2026-12-23, contracts 30-45 days out, strikes within 5% of the stock. Indicative
+  quotes are an estimate of the real market; treat as approximate.
+measured_on: '2026-12-23'
+half_spread_by_mid:
+- max_mid: 0.5
+  half_spread: 0.1873
+  quotes: 98
+- max_mid: 1.0
+  half_spread: 0.1579
+  quotes: 148
+- max_mid: 2.0
+  half_spread: 0.1167
+  quotes: 218
+- max_mid: null
+  half_spread: 0.0726
+  quotes: 365
+fee_per_contract_per_side: 0.05
+per_symbol_median:
+  XLF: 0.2088
+  EEM: 0.1026
+  FXI: 0.1272
+  EWZ: 0.1914
+  SLV: 0.0175
+  GDX: 0.0584
+  KRE: 0.1607
+  XLU: 0.5479
+  TLT: 0.0173
+  XLE: 0.1321
+  HYG: 0.1407
+  F: 0.0471
+  BAC: 0.0892
+  T: 0.1187
+  PFE: 0.0726
+  INTC: 0.0539
+  VZ: 0.1144
+  CSCO: 0.2193
+  WFC: 0.0695
+  C: 0.0948
+  KO: 0.0587
+  SOFI: 0.0521
+  AAL: 0.2667
+  CCL: 0.1401
+  KMI: 0.1446
+  SNAP: 0.4206
+  RIVN: 0.3438
+  MARA: 0.1593
+  PLTR: 0.0268

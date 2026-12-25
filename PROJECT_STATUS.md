@@ -1,6 +1,17 @@
 # Project status
 
-Updated 2026-12-17. **Index trend bot running on Alpaca paper, with Telegram alerts.** Research phases 2-4 complete.
+Updated 2026-12-24. **Index trend bot running on Alpaca paper, with Telegram alerts.** Research phases 2-4 complete.
+
+## Options bot: backtested and shelved (2026-12-24)
+
+- A separate options bot was proposed. It would buy calls or puts 30-45 days out on 20-day breakouts, with 1% at risk per trade, at most 3 positions, and exits at -50%, +50% or 21 days to expiry. It was backtested first on Alpaca's free option bars, Feb 2024 to Dec 2026.
+- **It lost money at every cost level tested:**
+  - -50% with measured spreads.
+  - -20% even with optimistic 2.5% half-spreads.
+  - SPY gained 54% over the same period.
+  - The holdout (Jul 2025 onward) lost 26-33% under every cost level.
+- **Shelved:** the live bot, Telegram commands and dashboard tab were not built. The trend bot is unchanged.
+- Write-up: docs/results/options_backtest.md. Code: trading/options/.
 
 ## Working now
 
