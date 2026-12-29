@@ -18,6 +18,8 @@
 
   It trades return for stability. That is a "lose less" result, not market-beating skill ([write-up](docs/results/trend_holdout.md)).
 
+- **I tested an options bot and chose not to launch it.** Buying calls and puts on 20-day breakouts lost 49.6% with measured bid/ask spreads (Feb 2024 to Dec 2026) while SPY gained 54.3%. It lost 20.3% even with optimistic costs. Spreads and time decay outweighed the signal ([write-up](docs/results/options_backtest.md)).
+
 **Skills it shows:**
 - **Financial data engineering:** 11 years of daily prices for 15,000+ US securities, including 1,954 delisted ones to avoid survivorship bias. I computed my own split- and dividend-adjusted prices and reconciled them against the vendor's.
 - **Backtesting without fooling myself:**
@@ -27,7 +29,7 @@
   - Failures written up as carefully as successes ([Strategy C](docs/results/strategy_c_v0.1.md), [comparison](docs/results/free_strategy_comparison.md)).
 - **Risk management:** position limits, an 8% drawdown alert and an automatic pause at 12%.
 - **Automation and APIs:** Python, Alpaca's brokerage API, SEC EDGAR filings (earnings dates), GitHub Actions scheduling and Telegram alerts.
-- **Software quality:** 98 automated tests, keys kept out of the code, and no live-trading path.
+- **Software quality:** 107 automated tests, keys kept out of the code, and no live-trading path.
 - **Communication:** every signal comes with a plain-English reason, and the dashboard is built for non-programmers.
 
 **Dashboard:** live at **[market-terminal-trend-bot.streamlit.app](https://market-terminal-trend-bot.streamlit.app)** (password-protected, read-only; password on request; [guide](docs/DASHBOARD.md)):
@@ -39,8 +41,8 @@
 ## About the project
 
 A personal quantitative research lab and **paper-only** trading platform for US stocks and ETFs.
-It scans a dynamic universe, tests rules-based strategies without look-ahead bias, sizes trades through an
-independent risk engine, and (later) paper trades on Alpaca. There is no live-trading code path: the app
+It scans a dynamic universe, tests rules-based strategies without look-ahead bias, and paper trades on
+Alpaca through a bot with its own position and drawdown limits. There is no live-trading code path: the app
 refuses to start with any broker address other than Alpaca's paper endpoint.
 
 No strategy in this repository has been shown to be profitable. Results, including failures, are written up in `docs/`.
