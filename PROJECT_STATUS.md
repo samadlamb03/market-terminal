@@ -2,6 +2,17 @@
 
 Updated 2026-12-24. **Index trend bot running on Alpaca paper, with Telegram alerts.** Research phases 2-4 complete.
 
+## Daily-income check (2026-12-26, local data only)
+
+- **Tested:** buy-at-open, sell-at-close day trades on local daily bars, 2017-2026, with costs. Three rules (every day, gap down, gap up) on 4 index funds and on the day's 20 most-traded stocks.
+- **Result:** no rule made money reliably. Before costs, the edges were -13 to +10 bps a trade, which is smaller than the costs. None was up on most days, and holding SPY beat all of them.
+- Write-up: docs/results/daily_income_proxy.md.
+- **Strategies A and B on 5-minute bars (2026-12-29):**
+  - **Data:** 127 symbols, 2017-2026, free SIP history downloaded for data only.
+  - **Result:** both lost money in every test, in both universes and both periods, at table costs, 2x costs and near-zero fund costs. Best case: A on funds at fund-level costs, -0.4% a year in the holdout. Neither is a paper-alerts candidate.
+  - **Why:** A's breakouts mostly reverse to the stop. B's VWAP wins are smaller than its stop losses.
+  - Write-up: docs/results/intraday_ab_backtest.md.
+
 ## Options bot: backtested and shelved (2026-12-24)
 
 - A separate options bot was proposed. It would buy calls or puts 30-45 days out on 20-day breakouts, with 1% at risk per trade, at most 3 positions, and exits at -50%, +50% or 21 days to expiry. It was backtested first on Alpaca's free option bars, Feb 2024 to Dec 2026.
