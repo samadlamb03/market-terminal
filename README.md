@@ -20,6 +20,8 @@
 
 - **I tested an options bot and chose not to launch it.** Buying calls and puts on 20-day breakouts lost 49.6% with measured bid/ask spreads (Feb 2024 to Dec 2026) while SPY gained 54.3%. It lost 20.3% even with optimistic costs. Spreads and time decay outweighed the signal ([write-up](docs/results/options_backtest.md)).
 
+- **Day trading didn't pay either.** On ten years of 5-minute bars (2017–2026), a momentum-breakout strategy and a VWAP-reversion strategy both lost money in every test: index funds and the most-traded stocks, design and holdout periods, and every cost level, including near-zero fund costs. False breakouts and "oversold" stocks that kept falling outweighed the wins ([write-up](docs/results/intraday_ab_backtest.md)).
+
 **Skills it shows:**
 - **Financial data engineering:** 11 years of daily prices for 15,000+ US securities, including 1,954 delisted ones to avoid survivorship bias. I computed my own split- and dividend-adjusted prices and reconciled them against the vendor's.
 - **Backtesting without fooling myself:**
@@ -29,7 +31,7 @@
   - Failures written up as carefully as successes ([Strategy C](docs/results/strategy_c_v0.1.md), [comparison](docs/results/free_strategy_comparison.md)).
 - **Risk management:** position limits, an 8% drawdown alert and an automatic pause at 12%.
 - **Automation and APIs:** Python, Alpaca's brokerage API, SEC EDGAR filings (earnings dates), GitHub Actions scheduling and Telegram alerts.
-- **Software quality:** 107 automated tests, keys kept out of the code, and no live-trading path.
+- **Software quality:** 122 automated tests, keys kept out of the code, and no live-trading path.
 - **Communication:** every signal comes with a plain-English reason, and the dashboard is built for non-programmers.
 
 **Dashboard:** live at **[market-terminal-trend-bot.streamlit.app](https://market-terminal-trend-bot.streamlit.app)** (password-protected, read-only; password on request; [guide](docs/DASHBOARD.md)):
