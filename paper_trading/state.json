@@ -5,10 +5,28 @@
   "paused": false,
   "pause_reason": null,
   "alerted": false,
-  "last_review": null,
-  "last_targets": {},
-  "pending": [],
+  "last_review": "2026-12",
+  "last_targets": {
+    "VNQ": 0.2,
+    "BIL": 0.8
+  },
+  "pending": [
+    {
+      "id": "2386f73e-f75c-4831-b814-a77207482230",
+      "client_id": "trend-2026-12-VNQ-buy",
+      "symbol": "VNQ",
+      "side": "buy",
+      "qty": 20
+    },
+    {
+      "id": "1589215e-82fb-44a0-9e14-a266337e2a55",
+      "client_id": "trend-2026-12-BIL-buy",
+      "symbol": "BIL",
+      "side": "buy",
+      "qty": 86
+    }
+  ],
   "telegram_offset": 842659306,
-  "last_update": "2026-12-30",
+  "last_update": "2026-12-31",
   "last_equity": 10000.0
 }
